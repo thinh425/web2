@@ -1,65 +1,52 @@
-/* ---------- Mobile view (default): one horizontal div per row ---------- */
-* {
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Landscapes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Responsive Landscapes</h1>
+    <p>Resize your browser to see one, two, or three columns.</p>
+  </header>
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f4f4;
-  color: #222;
-}
+  <main class="container">
+    <div class="box">
+      <img src="images/pic1.svg" alt="Mountain landscape">
+      <h2>Mountain</h2>
+      <p>Cool peaks and quiet valleys at the start of the day.</p>
+    </div>
+    <div class="box">
+      <img src="images/pic2.svg" alt="Sunset landscape">
+      <h2>Sunset</h2>
+      <p>Warm light fading over the ridge line.</p>
+    </div>
+    <div class="box">
+      <img src="images/pic3.svg" alt="Desert landscape">
+      <h2>Desert</h2>
+      <p>Wide open sand and long afternoon shadows.</p>
+    </div>
+    <div class="box">
+      <img src="images/pic4.svg" alt="Night landscape">
+      <h2>Night</h2>
+      <p>Deep purple skies and a bright moon.</p>
+    </div>
+    <div class="box">
+      <img src="images/pic5.svg" alt="Forest landscape">
+      <h2>Forest</h2>
+      <p>Green hills rolling out under open sky.</p>
+    </div>
+    <div class="box">
+      <img src="images/pic6.svg" alt="Ocean landscape">
+      <h2>Ocean</h2>
+      <p>Calm blue water meeting the horizon.</p>
+    </div>
+  </main>
 
-header,
-footer {
-  background: #2d3e5e;
-  color: #fff;
-  text-align: center;
-  padding: 20px 10px;
-}
-
-.container {
-  display: block;
-  padding: 10px;
-}
-
-.box {
-  width: 100%;
-  background: #fff;
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-.box img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* ---------- Query #1: Tablet view (two divs per row) ---------- */
-@media screen and (min-width: 772px) {
-  .container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-  }
-
-  .box {
-    width: 45%;
-  }
-
-  .box img {
-    width: 100%;
-    max-height: 30vh;
-    object-fit: cover;
-  }
-}
-
-/* ---------- Query #2: Large screen view (three divs per row) ---------- */
-@media screen and (min-width: 998px) {
-  .box {
-    width: 30%;
-  }
-}
+  <footer>
+    <p>Responsive design project</p>
+  </footer>
+</body>
+</html>
