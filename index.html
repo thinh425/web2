@@ -1,110 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive Photo Gallery</title>
-  <style>
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f4f4;
-      color: #222;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
-    h1 { margin-top: 0; }
+/* ---------- Mobile view (default): one horizontal div per row ---------- */
+* {
+  box-sizing: border-box;
+}
 
-    /* Big preview area that changes on hover / focus */
-    #image {
-      width: 600px;
-      max-width: 100%;
-      height: 320px;
-      margin: 0 auto 20px;
-      border: 3px solid #333;
-      border-radius: 8px;
-      background-color: #ddd;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    #image .caption {
-      background: rgba(0, 0, 0, 0.75);
-      color: #fff;
-      width: 100%;
-      padding: 10px;
-      font-size: 1.1rem;
-    }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
 
-    /* Thumbnails */
-    .gallery img {
-      width: 150px;
-      height: 100px;
-      object-fit: cover;
-      margin: 6px;
-      border: 3px solid transparent;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .gallery img:hover,
-    .gallery img:focus {
-      border-color: #0050c8;
-      outline: 3px solid #ffbf00;
-    }
-  </style>
-</head>
-<body onload="addTabFocus()">
+header,
+footer {
+  background: #2d3e5e;
+  color: #fff;
+  text-align: center;
+  padding: 20px 10px;
+}
 
-  <h1>My Interactive Photo Gallery</h1>
-  <p>Hover over a picture or tab to it with your keyboard to preview it.</p>
+.container {
+  display: block;
+  padding: 10px;
+}
 
-  <div id="image">
-    <div class="caption">Hover over or focus on a picture below.</div>
-  </div>
+.box {
+  width: 100%;
+  background: #fff;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
 
-  <div class="gallery">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzgxZDRmYSIvPjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjkwIiByPSI0NSIgZmlsbD0iI2ZmZDU0ZiIvPjxwb2x5Z29uIHBvaW50cz0iMCw0MDAgMTUwLDE1MCAzMDAsNDAwIiBmaWxsPSIjNTQ2ZTdhIi8+PHBvbHlnb24gcG9pbnRzPSIyMDAsNDAwIDM4MCwxMTAgNTYwLDQwMCIgZmlsbD0iIzM3NDc0ZiIvPjxwb2x5Z29uIHBvaW50cz0iMzUwLDE1MCAzODAsMTEwIDQxMCwxNTAgMzgwLDE0MCIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==" alt="Gray mountains under a blue sky with a yellow sun"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmY2M4MCIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjI2MCIgcj0iNzAiIGZpbGw9IiNmZjcwNDMiLz48cmVjdCB5PSIyNjAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMTQwIiBmaWxsPSIjMTU2NWMwIi8+PHJlY3QgeD0iMjAwIiB5PSIyOTAiIHdpZHRoPSIyMDAiIGhlaWdodD0iOCIgZmlsbD0iI2ZmYWI5MSIvPjxyZWN0IHg9IjIzMCIgeT0iMzIwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmFiOTEiLz48L3N2Zz4=" alt="An orange sun setting over a blue sea"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2M4ZTZjOSIvPjxyZWN0IHk9IjMyMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iIzMzNjkxZSIvPjxwb2x5Z29uIHBvaW50cz0iMTAwLDMyMCAxNTAsMTIwIDIwMCwzMjAiIGZpbGw9IiMxYjVlMjAiLz48cG9seWdvbiBwb2ludHM9IjIyMCwzMjAgMjkwLDgwIDM2MCwzMjAiIGZpbGw9IiMyZTdkMzIiLz48cG9seWdvbiBwb2ludHM9IjM4MCwzMjAgNDQwLDE0MCA1MDAsMzIwIiBmaWxsPSIjMWI1ZTIwIi8+PHJlY3QgeD0iMjgwIiB5PSIzMjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzVkNDAzNyIvPjwvc3ZnPg==" alt="Three green pine trees standing on grass"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzFhMjM3ZSIvPjxjaXJjbGUgY3g9IjQ4MCIgY3k9IjkwIiByPSI0MCIgZmlsbD0iI2ZmZjljNCIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjgwIiBjeT0iNjAiIHI9IjMiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSIxMjAiIHI9IjMiLz48Y2lyY2xlIGN4PSIyNjAiIGN5PSI1MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjM0MCIgY3k9IjE0MCIgcj0iMyIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjQwIiByPSIzIi8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iMTgwIiByPSIzIi8+PC9nPjxwb2x5Z29uIHBvaW50cz0iMCw0MDAgMCwzMDAgMTIwLDI0MCAyNTAsMzIwIDQwMCwyMzAgNjAwLDMxMCA2MDAsNDAwIiBmaWxsPSIjMjYzMjM4Ii8+PC9zdmc+" alt="A full moon and stars above dark hills at night"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZTBiMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjkwIiByPSI1MCIgZmlsbD0iI2ZmZjE3NiIvPjxwYXRoIGQ9Ik0wLDMzMCBRMTUwLDIzMCAzMDAsMzMwIFQ2MDAsMzIwIEw2MDAsNDAwIEwwLDQwMFoiIGZpbGw9IiNlNmE5M2MiLz48cGF0aCBkPSJNMCwzNzAgUTIwMCwzMDAgNDAwLDM3MCBUNjAwLDM2MCBMNjAwLDQwMCBMMCw0MDBaIiBmaWxsPSIjYzk4YTFmIi8+PHJlY3QgeD0iNDMwIiB5PSIyNDAiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzJlN2QzMiIvPjxyZWN0IHg9IjQxNSIgeT0iMjYwIiB3aWR0aD0iMTQiIGhlaWdodD0iMjUiIGZpbGw9IiMyZTdkMzIiLz48cmVjdCB4PSI0NDUiIHk9IjI1NSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjI1IiBmaWxsPSIjMmU3ZDMyIi8+PC9zdmc+" alt="Sandy desert dunes with a cactus and a bright sun"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzkwYTRhZSIvPjxyZWN0IHg9IjQwIiB5PSIxNzAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIyMzAiIGZpbGw9IiM0NTVhNjQiLz48cmVjdCB4PSIxNTAiIHk9IjEwMCIgd2lkdGg9IjExMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMzNzQ3NGYiLz48cmVjdCB4PSIyODAiIHk9IjIwMCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzU0NmU3YSIvPjxyZWN0IHg9IjM4MCIgeT0iMTMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI3MCIgZmlsbD0iIzQ1NWE2NCIvPjxyZWN0IHg9IjUwMCIgeT0iMjIwIiB3aWR0aD0iNzAiIGhlaWdodD0iMTgwIiBmaWxsPSIjMzc0NzRmIi8+PGcgZmlsbD0iI2ZmZWIzYiI+PHJlY3QgeD0iMTcwIiB5PSIxMzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIvPjxyZWN0IHg9IjIwMCIgeT0iMTMwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiLz48cmVjdCB4PSIxNzAiIHk9IjE3MCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0Ii8+PHJlY3QgeD0iNDAwIiB5PSIxNjAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNCIvPjxyZWN0IHg9IjQ0MCIgeT0iMjAwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiLz48cmVjdCB4PSI2MCIgeT0iMjEwIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiLz48L2c+PC9zdmc+" alt="City skyline with tall buildings and lit windows"
-         onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
-  </div>
+.box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 
-  <script>
-    // Show the hovered / focused image in the big preview area
-    function upDate(previewPic) {
-      console.log("upDate called for: " + previewPic.alt);
-      var box = document.getElementById("image");
-      box.style.backgroundImage = "url('" + previewPic.src + "')";
-      box.innerHTML = '<div class="caption">' + previewPic.alt + '</div>';
-    }
+/* ---------- Query #1: Tablet view (two divs per row) ---------- */
+@media screen and (min-width: 772px) {
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
 
-    // Put the preview area back to its original state
-    function unDo() {
-      console.log("unDo called");
-      var box = document.getElementById("image");
-      box.style.backgroundImage = "none";
-      box.innerHTML = '<div class="caption">Hover over or focus on a picture below.</div>';
-    }
+  .box {
+    width: 45%;
+  }
 
-    // Runs on page load: add tabindex to every gallery image
-    function addTabFocus() {
-      console.log("addTabFocus triggered - page loaded");
-      var images = document.querySelectorAll(".gallery img");
-      for (var i = 0; i < images.length; i++) {
-        images[i].setAttribute("tabindex", "0");
-        console.log("tabindex added to image " + (i + 1));
-      }
-    }
-  </script>
-</body>
-</html>
+  .box img {
+    width: 100%;
+    max-height: 30vh;
+    object-fit: cover;
+  }
+}
+
+/* ---------- Query #2: Large screen view (three divs per row) ---------- */
+@media screen and (min-width: 998px) {
+  .box {
+    width: 30%;
+  }
+}
